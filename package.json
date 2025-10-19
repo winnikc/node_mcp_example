@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "npx -y @modelcontextprotocol/inspector npx -y tsx main.ts"
+    "test:mcp-server": "npx -y @modelcontextprotocol/inspector npx -y tsx main.ts"
   },
   "keywords": [],
   "author": "",
@@ -15,5 +15,8 @@
     "@types/node": "^24.8.1",
     "typescript": "^5.9.3",
     "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1"
   }
 }

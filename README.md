@@ -42,15 +42,51 @@ or
 you should be redirected to `mcp.json` configuration file
 
 ## MCP server initial correct configuration 
+File should be under **.vscode** directory in ptroject structure. File name must be **mcp.json**
+Example configuration of playwright and custom MCP servers:
 ```
 {
-	"servers": {
-		"mcp-demo-countries": {
-			"type": "stdio",
-			"command": "npx",
-			"args": ["-y", "tsx", "main.ts"]
-		}
-	},
-	"inputs": []
+  "servers": {
+    "mcp-demo-countries": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "tsx",
+        "main.ts"
+      ]
+    },
+    "playwright-test": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "playwright",
+        "run-test-mcp-server"
+      ]
+    }
+  },
+  "inputs": []
 }
 ```
+
+# Playwright MCP
+Currently available only on **Node.js**
+## Software requirements
+- VS Code cersion: **1.105**
+- Playwright: **1.56.0**
+
+## Getting started
+All instructions are written for VS Code.
+- update playwright:
+
+`npm i -D @playwright/test@latest`
+
+- Initialize agents:
+
+`npx playwright init-agents --loop=vscode`
+
+There are 3 chatmodes after intitializing agends:
+- planner (generate test for applications)
+- generator (generate playwright tests)
+- healer (fix failing playwright tests)
+
